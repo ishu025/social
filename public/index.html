@@ -1,0 +1,10 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isho</title><link rel="stylesheet" href="/style.css">
+<header><b>Isho</b><input id="find" placeholder="Username search karo"></header>
+<main id="view"></main>
+<nav><button data-go="home">🏠</button><button data-go="reels">🎬</button><button id="add">➕</button><button data-go="me">👤</button></nav>
+<dialog id="dlg"><form id="up">
+<select name="type"><option value="post">Post</option><option value="story">Story (24 ghante)</option><option value="reel">Reel</option></select>
+<textarea name="text" placeholder="Caption likho"></textarea><input type="file" name="file">
+<button id="send">Upload karo</button><button type="button" onclick="dlg.close()">Band karo</button></form></dialog>
+<dialog id="story"></dialog>
+<script src="/app.js"></script></html>

@@ -1,0 +1,10 @@
+<!doctype html><html lang="hi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Isho login</title><link rel="stylesheet" href="/style.css">
+<main><h1>Isho</h1><form class="card" id="f">
+<input name="username" placeholder="Username" required autocomplete="username">
+<input name="password" type="password" placeholder="Password" required autocomplete="current-password">
+<button value="login">Log in</button><button value="signup">Naya account banao</button><p id="msg"></p></form></main>
+<script>
+f.onsubmit=async e=>{e.preventDefault();
+const r=await fetch('/auth/'+e.submitter.value,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});
+if(r.ok)location='/';else msg.textContent=(await r.json()).error};
+</script></html>
