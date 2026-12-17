@@ -47,6 +47,10 @@ async function current(q) {
 }
 const limit = rateLimit({ windowMs: 15 * 60000, max: 20, message: { error: 'Bahut try ho gaye, 15 min baad aao' } });
 
+// App (PWA/APK) ki files login se pehle khuli honi chahiye
+for (const f of ['manifest.json','sw.js','icon-192.png','icon-512.png'])
+  app.get('/' + f, (q, s) => s.sendFile(f, { root: 'public' }));
+app.get('/.well-known/assetlinks.json', (q, s) => s.sendFile('assetlinks.json', { root: 'public' }));
 app.get('/login', (q, s) => s.sendFile('login.html', { root: 'public' }));
 app.get('/style.css', (q, s) => s.sendFile('style.css', { root: 'public' }));
 app.post('/auth/:mode', limit, wrap(async (q, s) => {
